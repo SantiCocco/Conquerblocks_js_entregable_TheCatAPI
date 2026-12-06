@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+
+    <!-- Título para el navegador y los buscadores -->
+    <title>Proyecto Conquer - HomePage</title>
+
+    <!-- Descripción de la página para los buscadores -->
+    <meta name="description" content="Proyecto HTML basado en conquerBlocks">
+
+    <!-- Palabras clave para los buscadores -->
+    <meta name="keywords" content="p, h1, h2, h3, h4, h5">
+
+    <!-- Autor de la página -->
+    <meta name="author" content="Santi Cocco">
+
+    <!-- Favicon de la página -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <!-- Codificación-->
+    <meta charset="UTF-8">
+
+    <!-- Para que la web sea responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Para algunos navegadores móviles -->
+    <meta name="theme-color" content="#1e7bbf">
+
+    <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+    header, .filter-form { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+    
+    /* Cuadrícula de 3 columnas (9 imágenes = 3x3) */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .cat-card { border: 1px solid #ccc; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+    .cat-card img { width: 100%; height: 240px; object-fit: cover; }
+    .card-actions { padding: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Utilidades de estado */
+    .hidden { display: none !important; }
+    .error { background: #fee2e2; color: #b91c1c; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; }
+    .nav-btn.active { font-weight: bold; text-decoration: underline; }
+
+    /* Botones de las tarjetas */
+    .card-btn { background-color: rgba(0, 0, 0, 0.8); cursor: pointer; padding: 4px; color: white; }
+
+    /* Spinner y Modal */
+    .spinner-container { text-align: center; padding: 2rem; }
+    .spinner { width: 32px; height: 32px; border: 4px solid #ddd; border-top-color: #333; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    dialog img { max-width: 100%; max-height: 300px; display: block; margin-bottom: 1rem; }
+  </style>
+
+</head>
+
+<body>
+  <!-- Cabecera y navegación entre vistas -->
+  <header class="main-header">
+    <h1>CatGallery</h1>
+    <nav class="view-nav">
+      <button id="btn-view-gallery" class="nav-btn active" type="button">Explorar</button>
+      <button id="btn-view-favorites" class="nav-btn" type="button">
+        Mis Favoritos (<span id="favorites-count">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <!-- Panel de filtros avanzados (se oculta en la vista de favoritos) -->
+  <section id="filters-section" class="filters-container" aria-label="Filtros de búsqueda">
+    <form id="filter-form" class="filter-form">
+      <div class="filter-group">
+        <label for="breed-select">Raza:</label>
+        <select id="breed-select" name="breed">
+          <option value="">Todas las razas</option>
+        </select>
+      </div>
+
+      <fieldset class="filter-group checkbox-group">
+        <legend>Formato de imagen:</legend>
+        <label><input type="checkbox" name="mime_types" value="jpg" checked> JPG</label>
+        <label><input type="checkbox" name="mime_types" value="png" checked> PNG</label>
+        <label><input type="checkbox" name="mime_types" value="gif"> GIF</label>
+      </fieldset>
+    </form>
+  </section>
+
+  <!-- Mensajes de estado (Error y Carga) -->
+  <div id="error-message" class="status-banner error hidden" role="alert"></div>
+
+  <!-- Contenedor principal de la galería -->
+  <main class="gallery-wrapper">
+    <section id="gallery-grid" class="gallery-grid" aria-live="polite">
+    </section>
+
+    <!-- Indicador de carga para peticiones iniciales y scroll infinito -->
+    <div id="loading-spinner" class="spinner-container hidden" aria-label="Cargando imágenes">
+      <div class="spinner"></div>
+      <p>Buscando michis...</p>
+    </div>
+
+    <!-- Elemento invisible para disparar el scroll infinito -->
+    <div id="scroll-sentinel" class="sentinel" aria-hidden="true"></div>
+  </main>
+
+  <!-- Recuadro / Modal para información extra de la raza -->
+  <dialog id="cat-details-modal" class="details-modal">
+    <div class="modal-content">
+      <button id="btn-close-modal" class="close-btn" type="button" aria-label="Cerrar detalles">&times;</button>
+      <img id="modal-cat-img" src="" alt="Vista ampliada del gato">
+      <div id="modal-breed-info" class="breed-info">
+        <h2 id="modal-breed-name"></h2>
+        <p><strong>Origen:</strong> <span id="modal-breed-origin"></span></p>
+        <p><strong>Temperamento:</strong> <span id="modal-breed-temperament"></span></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+
+</html>
